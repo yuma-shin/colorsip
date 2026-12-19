@@ -7,6 +7,12 @@
   groupName: "all dependencies",
   packageRules: [
     {
+      matchManagers: ["npm"],
+      matchPackageNames: ["typescript"],
+      // eslint-config-next pegs its TypeScript peer dependency below 6.1.
+      allowedVersions: "<6.1.0",
+    },
+    {
       matchManagers: ["github-actions"],
       groupName: "github-actions",
       pinDigests: true,
